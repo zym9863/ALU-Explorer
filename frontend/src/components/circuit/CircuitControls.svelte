@@ -18,7 +18,6 @@
     { name: '半加器', id: 'half_adder' },
     { name: '全加器', id: 'full_adder' },
     { name: '2位比较器', id: '2bit_comparator' },
-    { name: '自定义电路', id: 'custom' },
   ]
 
   let selectedTemplate = 'half_adder'
@@ -131,11 +130,26 @@
 
       default:
         return {
-          name: '自定义电路',
-          gates: [],
+          name: '半加器',
+          gates: [
+            {
+              id: 'xor1',
+              gate_type: 'Xor',
+              inputs: ['A', 'B'],
+              output: 'Sum',
+              position: { x: 200, y: 100 },
+            },
+            {
+              id: 'and1',
+              gate_type: 'And',
+              inputs: ['A', 'B'],
+              output: 'Carry',
+              position: { x: 200, y: 200 },
+            },
+          ],
           connections: [],
-          inputs: [],
-          outputs: [],
+          inputs: ['A', 'B'],
+          outputs: ['Sum', 'Carry'],
         }
     }
   }

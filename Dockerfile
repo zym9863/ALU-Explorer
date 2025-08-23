@@ -21,7 +21,7 @@ COPY frontend/ ./
 RUN pnpm run build
 
 # 阶段2: 构建后端
-FROM rust:1.75-alpine AS backend-builder
+FROM rust:1.80-alpine AS backend-builder
 
 # 安装必要的系统依赖
 RUN apk add --no-cache musl-dev

@@ -196,53 +196,261 @@
   .arithmetic-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-lg);
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--spacing-sm);
+    position: relative;
   }
 
   .form-group label {
     font-weight: 600;
-    color: #333;
-    font-size: 0.9rem;
+    color: var(--neutral-800);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: color var(--transition-fast);
+  }
+
+  .form-group label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-400);
+    transition: all var(--transition-fast);
+  }
+
+  .form-group:focus-within label {
+    color: var(--primary-600);
+  }
+
+  .form-group:focus-within label::before {
+    background: var(--primary-600);
+    transform: scale(1.2);
+  }
+
+  /* 输入框和选择器增强 */
+  .input,
+  .select {
+    border: 2px solid var(--neutral-200);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: white;
+    transition: all var(--transition-medium);
+    font-family: var(--font-sans);
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .input::placeholder {
+    color: var(--neutral-400);
+    font-weight: 400;
+  }
+
+  .input:focus,
+  .select:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 4px var(--primary-100), var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .input:hover:not(:focus),
+  .select:hover {
+    border-color: var(--neutral-300);
+    box-shadow: var(--shadow-md);
   }
 
   .input.invalid {
-    border-color: #dc3545;
-    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25);
+    border-color: var(--error-500);
+    box-shadow: 0 0 0 4px var(--error-100), var(--shadow-md);
+    animation: shake 0.3s ease-in-out;
   }
 
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+
+  .select:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%234f46e5' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  }
+
+  /* 验证错误消息增强 */
   .validation-error {
-    color: #dc3545;
+    color: var(--error-500);
     font-size: 0.8rem;
-    margin-top: 0.25rem;
+    font-weight: 500;
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    animation: slideInDown 0.3s ease-out;
   }
 
+  .validation-error::before {
+    content: '⚠️';
+    font-size: 0.9rem;
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 按钮组增强 */
   .button-group {
     display: flex;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--neutral-200);
   }
 
   .btn-primary {
-    background: #667eea;
+    background: var(--gradient-primary);
     flex: 1;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left var(--transition-medium);
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: #5a6fd8;
+    background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-800) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-primary:disabled {
+    background: var(--neutral-300);
+    color: var(--neutral-500);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-primary:disabled::before {
+    display: none;
   }
 
   .btn-secondary {
-    background: #6c757d;
+    background: white;
+    color: var(--neutral-600);
+    border: 2px solid var(--neutral-300);
     flex: 0 0 auto;
+    font-weight: 500;
+    transition: all var(--transition-medium);
   }
 
   .btn-secondary:hover:not(:disabled) {
-    background: #5a6268;
+    background: var(--neutral-50);
+    color: var(--neutral-800);
+    border-color: var(--neutral-400);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-secondary:disabled {
+    background: var(--neutral-100);
+    color: var(--neutral-400);
+    border-color: var(--neutral-200);
+    cursor: not-allowed;
+  }
+
+  /* 表单状态反馈 */
+  .form-group.valid .input {
+    border-color: var(--success-500);
+    box-shadow: 0 0 0 4px var(--success-100);
+  }
+
+  .form-group.valid label::before {
+    background: var(--success-500);
+  }
+
+  .form-group.valid label {
+    color: var(--success-700);
+  }
+
+  /* 加载状态 */
+  .form-loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .form-loading .input,
+  .form-loading .select {
+    background: var(--neutral-100);
+    cursor: not-allowed;
+  }
+
+  /* 表单组交互效果 */
+  .form-group:hover label {
+    color: var(--primary-500);
+  }
+
+  .form-group:hover label::before {
+    transform: scale(1.1);
+    background: var(--primary-500);
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .arithmetic-form {
+      gap: var(--spacing-md);
+    }
+
+    .button-group {
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      flex: 1;
+    }
+
+    .input,
+    .select {
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
   }
 </style>

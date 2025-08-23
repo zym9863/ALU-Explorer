@@ -132,71 +132,137 @@
   .arithmetic-calculator {
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
   }
 
   .page-header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-md);
   }
 
   .page-header h1 {
-    margin: 0 0 0.5rem 0;
-    color: #333;
+    margin: 0 0 var(--spacing-sm) 0;
+    color: var(--neutral-800);
+    font-size: 2.25rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .page-header p {
     margin: 0;
-    color: #666;
-    font-size: 1.1rem;
+    color: var(--neutral-600);
+    font-size: 1.125rem;
+    font-weight: 400;
   }
 
   .calculator-layout {
     display: grid;
-    grid-template-columns: 400px 1fr;
-    gap: 2rem;
+    grid-template-columns: 420px 1fr;
+    gap: var(--spacing-xl);
     align-items: start;
   }
 
   .input-section {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-lg);
+    position: sticky;
+    top: var(--spacing-xl);
   }
 
   .result-section {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-lg);
   }
 
   .card h2 {
-    margin: 0 0 1rem 0;
-    color: #333;
-    font-size: 1.2rem;
+    margin: 0 0 var(--spacing-lg) 0;
+    color: var(--neutral-800);
+    font-size: 1.375rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
   }
 
+  .card h2::before {
+    content: '';
+    width: 4px;
+    height: 1.5rem;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-sm);
+  }
+
+  /* 错误消息样式优化 */
   .error-message {
-    background: #fee;
-    color: #c33;
-    padding: 0.75rem;
-    border-radius: 4px;
-    border: 1px solid #fcc;
-    margin-top: 1rem;
+    background: var(--error-100);
+    color: var(--error-500);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--error-500);
+    margin-top: var(--spacing-lg);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    animation: slideInDown 0.3s ease-out;
   }
 
+  .error-message::before {
+    content: '⚠️';
+    font-size: 1.25rem;
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 加载状态样式优化 */
   .loading {
     text-align: center;
-    padding: 2rem;
+    padding: var(--spacing-2xl);
+    color: var(--neutral-600);
   }
 
   .spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #667eea;
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--neutral-200);
+    border-top: 4px solid var(--primary-600);
     border-radius: 50%;
     animation: spin 1s linear infinite;
-    margin: 0 auto 1rem auto;
+    margin: 0 auto var(--spacing-lg) auto;
+  }
+
+  .spinner::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--primary-300);
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 0.5s linear infinite reverse;
   }
 
   @keyframes spin {
@@ -204,61 +270,203 @@
     100% { transform: rotate(360deg); }
   }
 
+  .loading p {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* 计算结果样式优化 */
   .result-summary {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--spacing-lg);
   }
 
   .result-value {
-    font-size: 1.2rem;
-    padding: 1rem;
-    background: #f8f9fa;
-    border-radius: 6px;
-    border-left: 4px solid #667eea;
+    font-size: 1.375rem;
+    font-weight: 600;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--primary-600);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    animation: fadeInUp 0.5s ease-out;
+  }
+
+  .result-value::before {
+    content: '🎯';
+    font-size: 1.5rem;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .result-representations {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    display: grid;
+    gap: var(--spacing-sm);
+    animation: fadeInUp 0.6s ease-out 0.1s both;
   }
 
   .representation {
     display: flex;
     justify-content: space-between;
-    padding: 0.5rem;
-    background: #f8f9fa;
-    border-radius: 4px;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--neutral-200);
+    transition: all var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .representation::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.05), transparent);
+    transition: left var(--transition-medium);
+  }
+
+  .representation:hover::before {
+    left: 100%;
+  }
+
+  .representation:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary-200);
   }
 
   .representation .label {
     font-weight: 600;
-    color: #666;
+    color: var(--neutral-700);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .representation .label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-400);
   }
 
   .representation .value {
-    font-family: 'Courier New', monospace;
-    color: #333;
+    font-family: var(--font-mono);
+    color: var(--neutral-800);
+    font-weight: 500;
+    background: var(--neutral-100);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
   }
 
+  /* 占位符样式优化 */
   .placeholder {
     text-align: center;
-    padding: 3rem 2rem;
-    color: #999;
+    padding: var(--spacing-2xl);
+    color: var(--neutral-500);
+    background: linear-gradient(135deg, var(--neutral-50) 0%, var(--neutral-100) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .placeholder::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.03) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+  }
+
+  .placeholder-content {
+    position: relative;
+    z-index: 1;
   }
 
   .placeholder-content h3 {
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 var(--spacing-sm) 0;
+    color: var(--neutral-600);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+
+  .placeholder-content h3::before {
+    content: '⏳';
+    font-size: 1.5rem;
   }
 
   .placeholder-content p {
     margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* 响应式设计优化 */
+  @media (max-width: 1024px) {
+    .calculator-layout {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .input-section {
+      position: static;
+    }
   }
 
   @media (max-width: 768px) {
+    .page-header {
+      padding: var(--spacing-lg);
+    }
+
+    .page-header h1 {
+      font-size: 1.875rem;
+    }
+
+    .page-header p {
+      font-size: 1rem;
+    }
+
     .calculator-layout {
-      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .result-value {
+      font-size: 1.125rem;
+      padding: var(--spacing-md);
+    }
+
+    .representation {
+      padding: var(--spacing-sm);
+    }
+
+    .placeholder {
+      padding: var(--spacing-xl);
     }
   }
 </style>

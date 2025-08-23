@@ -14,7 +14,7 @@ frontend/.svelte-kit
 
 # Rust
 backend/target
-backend/Cargo.lock
+# backend/Cargo.lock  # 注释掉，构建时需要此文件
 
 # IDE
 .vscode

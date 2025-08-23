@@ -51,12 +51,17 @@ async fn main() -> anyhow::Result<()> {
     // 创建主应用路由
     let app = Router::new()
         .nest("/api", api_routes)
-        .nest_service("/", ServeDir::new("../frontend/dist"))
+        .nest_service("/", ServeDir::new("./frontend/dist"))
         .layer(ServiceBuilder::new().layer(cors));
 
-    // 启动服务器
-    let addr = SocketAddr::from(([0, 0, 0, 0], 3000));
-    println!("ALU Explorer server running on http://{}", addr);
+    // 从环境变量获取端口，Render会自动设置PORT变量
+    let port = std::env::var("PORT")
+        .unwrap_or_else(|_| "3000".to_string())
+        .parse::<u16>()
+        .unwrap_or(3000);
+    
+    let addr = SocketAddr::from(([0, 0, 0, 0], port));
+    println!("ALU Explorer server running on http://0.0.0.0:{}", port);
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
     axum::serve(listener, app).await?;
